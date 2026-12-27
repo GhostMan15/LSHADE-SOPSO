@@ -98,11 +98,11 @@ int main(int argc, char **argv) {
             var += (e - mean) * (e - mean);
         }
         const double sd = std::sqrt(var / runs);
-        std::fprintf(fs, "%d,%.10e,%.10e,%.10e,%.10e,%.10e,%.3f\n", fnum, err.front(), err[runs / 2], mean, err.back(),
-                     sd, totalSec / runs);
+        std::fprintf(fs, "%d,%.10e,%.10e,%.10e,%.10e,%.10e,%.3f\n", fnum, err.front(), err[runs / 2], mean,
+                     err.back(), sd, totalSec / runs);
         std::fflush(fs);
-        std::printf("F%-2d  best %.4e  median %.4e  mean %.4e  worst %.4e  std %.4e  (%.1fs/run)\n", fnum, err.front(),
-                    err[runs / 2], mean, err.back(), sd, totalSec / runs);
+        std::printf("F%-2d  best %.4e  median %.4e  mean %.4e  worst %.4e  std %.4e  (%.1fs/run)\n", fnum,
+                    err.front(), err[runs / 2], mean, err.back(), sd, totalSec / runs);
         std::fflush(stdout);
     }
     std::fclose(fr);
