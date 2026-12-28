@@ -1,5 +1,5 @@
 #   make              build sopso_cec17
-#   make run          run all functions for each DIMS (default 10 20 30)
+#   make run          run all functions for each DIMS (default 10 30 50)
 #   make test         quick check: D=10, F1-F5, 2 runs
 #   make clean        remove the binary and the CSV results
 
