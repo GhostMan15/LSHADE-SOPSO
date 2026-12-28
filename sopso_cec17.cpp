@@ -49,7 +49,7 @@ i32 main(i32 argc, char **argv) {
     const i32 iters = static_cast<i32>(maxFE / np); // np * iters = maxFE
 
     char name[64];
-    // std::snpri32f(name, sizeof name, "results/sopso_D%d_runs.csv", D);
+    // std::snprintf(name, sizeof name, "results/sopso_D%d_runs.csv", D);
     // FILE *fr = std::fopen(name, "w");
     std::snprintf(name, sizeof name, "results/sopso_D%d_summary.csv", D);
     FILE *fs = std::fopen(name, "w");
@@ -57,7 +57,7 @@ i32 main(i32 argc, char **argv) {
         std::printf("cannot write output files\n");
         return 1;
     }
-    //  std::fpri32f(fr, "func,run,seed,error,seconds\n");
+    //  std::fprintf(fr, "func,run,seed,error,seconds\n");
     std::fprintf(fs, "func,best,median,mean,worst,std,mean_seconds\n");
 
     i32 fnum = 0;
@@ -70,8 +70,7 @@ i32 main(i32 argc, char **argv) {
         }
         std::vector<f64> err(runs), secs(runs);
 
-        // Each run is independent, so runs are spread over the threads.
-        // Results go i32o slot r, so no two threads touch the same data.
+        // Results go into slot r, so no two threads touch the same data.
         // #pragma omp parallel for schedule(dynamic)
         for (i32 r = 0; r < runs; ++r) {
             Vec buf(D); // per-run, so per-thread
