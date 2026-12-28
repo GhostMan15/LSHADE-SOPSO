@@ -6,9 +6,9 @@
 #include <limits>
 struct Particle {
     Vec x, v, pbest;
-    f64 f, pf; // fitness, personal fintess
-    i32 ul = 0, ug = 0;
-    W3 wx, wv, wpbest; // weight position, velocity, personal best
+    f64 f, pf;          // fitness, personal fintess
+    i32 ul = 0, ug = 0; // update local, update global
+    W3 wx, wv, wpbest;  // weight position, velocity, personal best
     f64 delta = 0, wpf = std::numeric_limits<f64>::infinity();
 };
 
